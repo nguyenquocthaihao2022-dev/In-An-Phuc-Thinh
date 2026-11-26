@@ -142,7 +142,8 @@ blue {
 .top {
     background: var(--ink);
     color: #f3dfc9;
-    font-size: .85rem
+    font-size: .85rem;
+    width:100%;
 }
 
 .top .wrap {
@@ -158,7 +159,9 @@ blue {
 }
 
 .bar {
-    overflow-x: clip
+    overflow-x: clip;
+    background-color:#fefefe;
+    width: 100%;
 }
 
 .bar .wrap {

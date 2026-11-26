@@ -39,4 +39,4 @@ export const NEWS = [
   { name: 'Chuẩn bị đặt in tem nhãn', img: N + 'thiet-ke-tem-nhan-30.webp', desc: 'Xác định kích thước, hình dạng bế, chất liệu decal (giấy, nhựa) và thông tin bắt buộc trên nhãn trước khi báo giá.' },
 ];
 
-export const STATUS = { moi: 'Mới gửi', dang_xu_ly: 'Đang xử lý', hoan_thanh: 'Hoàn thành', huy: 'Đã hủy' };
+export const STATUS = { cho_xac_nhan: 'Chờ xác nhận', da_xac_nhan: 'Đã xác nhận', dang_xu_ly: 'Đang xử lý', dang_giao: 'Đang giao', hoan_thanh: 'Hoàn thành', huy: 'Đã hủy' };

@@ -100,7 +100,7 @@ const render = async () => {
     : `<table class="tbl"><tr>${t.cols_labels.map((l) => `<th>${l}</th>`).join("")}<th></th></tr>${data
       .map(
         (r) =>
-          `<tr>${t.cols.map((c) => `<td>${esc(r[c])}</td>`).join("")}<td>${tab !== "lien_he" ? `<a href="soan.html?t=${tab}&id=${r.id}">Nội dung</a> ` : ""}<button data-e="${r.id}">Sửa</button> <button data-d="${r.id}">Xóa</button></td></tr>`,
+          `<tr>${t.cols.map((c) => `<td>${c === "trang_thai" ? STATUS[r[c]] : esc(r[c])}</td>`).join("")}<td>${tab !== "lien_he" ? `<a href="soan.html?t=${tab}&id=${r.id}">Nội dung</a> ` : ""}<button data-e="${r.id}">Sửa</button> <button data-d="${r.id}">Xóa</button></td></tr>`,
       )
       .join("")}</table>`;
 };

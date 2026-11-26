@@ -38,3 +38,5 @@ export const NEWS = [
   { name: 'Chuẩn bị file name card', img: N + 'thiet-ke-name-card-30.webp', desc: 'Kích thước phổ biến 90 × 54 mm, chừa bleed 2–3 mm, ảnh 300 dpi và hệ màu CMYK để bản in đúng như thiết kế.' },
   { name: 'Chuẩn bị đặt in tem nhãn', img: N + 'thiet-ke-tem-nhan-30.webp', desc: 'Xác định kích thước, hình dạng bế, chất liệu decal (giấy, nhựa) và thông tin bắt buộc trên nhãn trước khi báo giá.' },
 ];
+
+export const STATUS = { moi: 'Mới gửi', dang_xu_ly: 'Đang xử lý', hoan_thanh: 'Hoàn thành', huy: 'Đã hủy' };

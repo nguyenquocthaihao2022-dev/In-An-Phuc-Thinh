@@ -1009,3 +1009,167 @@ input[type=checkbox] {
 .avatar-edit .btn {
     width: auto
 }
+
+.orders {
+    max-width: 760px
+}
+
+.orders .lead {
+    margin-bottom: 20px
+}
+
+.order {
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: #fff;
+    transition: .2s
+}
+
+.order[open] {
+    border-color: transparent;
+    box-shadow: var(--sh)
+}
+
+.order summary {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "main badge" "note time";
+    gap: 4px 16px;
+    align-items: center;
+    padding: 16px 48px 16px 20px;
+    list-style: none;
+    cursor: pointer
+}
+
+.order summary::-webkit-details-marker {
+    display: none
+}
+
+.order summary::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border: solid var(--mut);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-70%) rotate(45deg);
+    transition: .2s
+}
+
+.order[open] summary::after {
+    transform: translateY(-30%) rotate(-135deg)
+}
+
+.o-main {
+    grid-area: main;
+    min-width: 0
+}
+
+.o-qty {
+    margin-left: 10px;
+    color: var(--mut);
+    font-size: .9rem
+}
+
+.o-note {
+    grid-area: note;
+    overflow: hidden;
+    color: var(--mut);
+    font-size: .9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.order[open] .o-note {
+    display: none
+}
+
+.order time {
+    grid-area: time;
+    justify-self: end;
+    color: var(--mut);
+    font-size: .85rem;
+    white-space: nowrap
+}
+
+.badge {
+    grid-area: badge;
+    justify-self: end;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.s-moi {
+    background: #fff3d6;
+    color: #8a5a00
+}
+
+.s-dang_xu_ly {
+    background: #e3f0ff;
+    color: #0b5394
+}
+
+.s-hoan_thanh {
+    background: #e4f5e8;
+    color: #1e6b34
+}
+
+.s-huy {
+    background: #eee;
+    color: #666
+}
+
+.order dl {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px 16px;
+    margin: 0 20px 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line)
+}
+
+.order dt {
+    color: var(--mut);
+    font-weight: 600
+}
+
+.order dd {
+    overflow-wrap: anywhere;
+    white-space: pre-line
+}
+
+.dash {
+    color: var(--mut)
+}
+
+.order .btn {
+    margin: 0 20px 20px
+}
+
+.empty {
+    padding: 40px 20px;
+    text-align: center
+}
+
+.empty p {
+    margin-bottom: 16px;
+    color: var(--mut)
+}
+
+@media(max-width:560px) {
+    .order dl {
+        grid-template-columns: 1fr;
+        gap: 2px
+    }
+
+    .order dt {
+        margin-top: 8px
+    }
+}

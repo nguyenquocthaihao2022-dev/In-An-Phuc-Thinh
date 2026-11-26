@@ -8,26 +8,19 @@ const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const TABLES = {
   lien_he: {
-    label: "Liên hệ",
-    cols_labels: [
-      "Họ tên",
-      "Email",
-      "Số điện thoại",
-      "Địa chỉ",
-      "Loại sản phẩm",
-      "Số lượng",
-      "Nội dung",
-    ],
-    cols: ["name", "email", "phone_number", "address", "product_type", "quantity", "information"],
+    label: 'Liên hệ',
+    cols_labels: ['Họ tên', 'Số điện thoại', 'Email', 'Loại sản phẩm', 'Số lượng', 'Trạng thái'],
+    cols: ['name', 'phone', 'email', 'product_type', 'quantity', 'trang_thai'],
     fields: [
-      ["name", "Họ tên"],
-      ["email", "Email", "email"],
-      ["phone_number", "Số điện thoại", "tel"],
-      ["address", "Địa chỉ", "text"],
-      ["product_type", "Loại sản phẩm", "products"],
-      ["quantity", "Số lượng", "number"],
-      ["information", "Nội dung", "textarea"],
-    ],
+      ['name', 'Họ tên'],
+      ['phone', 'Số điện thoại', 'tel'],
+      ['email', 'Email', 'email'],
+      ['address', 'Địa chỉ'],
+      ['product_type', 'Loại sản phẩm'],
+      ['quantity', 'Số lượng'],
+      ['information', 'Thông tin thêm', 'textarea'],
+      ['trang_thai', 'Trạng thái', 'select']
+    ]
   },
   san_pham: {
     label: "Sản phẩm",
@@ -70,8 +63,8 @@ const form = () => {
               ? `<label>${l}<input type="file" id="file" accept="image/*"><input type="hidden" name="${k}"><img id="pv" alt="" hidden></label>`
               : type === "tel"
                 ? `<label>${l}<input type="tel" name="${k}" inputmode="tel" required pattern="[0-9 +.]{9,16}" autocomplete="tel"></label>`
-                : type === "products"
-                  ? `<label>${l}<select name="${k}">'<option value="">Chọn loại ấn phẩm…</option>'${[...PRODUCTS.map((p) => p.name), "Khác"].map((n) => `<option>${n}</option>`).join("")}</select></label>`
+                : type === 'select'
+                  ? `<label>${l}<select name="${k}">${Object.entries(STATUS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`
                   : `<label>${l}<input name="${k}" type="${type}"${type === "number" ? ' value="0"' : ""}></label>`,
       )
       .join("") +

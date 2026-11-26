@@ -9,7 +9,9 @@ const link = ([h, t]) => `<a href="${h}"${h === page ? ' class="on"' : ''}>${t}<
 // Supabase lưu phiên đăng nhập trong localStorage → không cần tải thư viện ở mọi trang.
 const logged = (() => { try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { return false; } })();
 const { data: { user } } = await sb.auth.getUser();
-const AUTH = logged ? '<a href="#" id="auth">Đăng xuất</a>' : '<a href="dang-nhap.html" id="auth">Đăng nhập</a>';
+const AUTH = logged
+  ? `<a href="don-hang.html"${page === 'don-hang.html' ? ' class="on"' : ''}>Đơn hàng đã đặt</a><a href="#" id="auth">Đăng xuất</a>`
+  : '<a href="dang-nhap.html" id="auth">Đăng nhập</a>';
 const AVATAR = logged
   ? `<a href="tai-khoan.html" class="avatar${/^(sua-)?tai-khoan\.html$/.test(page) ? ' on' : ''}" aria-label="Tài khoản"><img id="av" alt="" referrerpolicy="no-referrer"><span>Tài khoản</span></a>`
   : '';

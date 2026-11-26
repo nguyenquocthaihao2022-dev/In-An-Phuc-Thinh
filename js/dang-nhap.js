@@ -3,6 +3,7 @@ import { Supabase as sb } from "./supabase.js";
 const $ = (s) => document.querySelector(s),
   tabs = document.querySelectorAll("[data-mode]");
 let mode = "in";
+const up_fields = ["ho_ten", "phone", "dia_chi"];
 const say = (t, cls = "") => {
   $("#msg").textContent = t;
   $("#msg").className = cls;
@@ -27,6 +28,8 @@ tabs.forEach(
     mode = b.dataset.mode;
     tabs.forEach((x) => x.classList.toggle("on", x === b));
     $("#go").textContent = mode === "in" ? "Đăng nhập" : "Tạo tài khoản";
+    mode === "up" ? up_fields.forEach((f) => $(`#${f}`).hidden = false)
+      : up_fields.forEach((f) => $(`#${f}`).hidden = true);
     say("");
   }),
 );
@@ -44,16 +47,20 @@ $("#auth-form").onsubmit = async (e) => {
     const { data, error } = await (mode === "in"
       ? sb.auth.signInWithPassword({ email, password })
       : sb.auth.signUp({ email, password }));
-    if (mode === "up" && data.user?.identities?.length === 0)
-      return say(
-        "Email này đã được đăng ký. Hãy chuyển sang tab Đăng nhập.",
-        "err",
-      );
+    if (mode === "up") {
+      const formData = new FormData(e.target);
+      const { ho_ten, phone, dia_chi } = Object.fromEntries(formData);
+      const picture = ""; // Set a default value or get from formData if available
+      await sb.from('profiles').upsert({
+        id: data.user?.id, ho_ten, phone, dia_chi, picture, updated_at: new Date().toISOString(),
+      });
+      if (data.user?.identities?.length === 0)
+        return say(
+          "Email này đã được đăng ký. Hãy chuyển sang tab Đăng nhập.",
+          "err",
+        );
+    }
     if (error) return say(vi(error.message), "err");
-    if (!data.session)
-      return say("Đã gửi email xác nhận. Vui lòng kiểm tra hộp thư.", "ok");
-
-    location.replace("index.html");
   } catch (err) {
     console.error(err);
     say("Đã xảy ra lỗi hệ thống.", "err");

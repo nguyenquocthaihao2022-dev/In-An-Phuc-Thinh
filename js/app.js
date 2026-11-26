@@ -90,7 +90,7 @@ const ro = new ResizeObserver(() => requestAnimationFrame(fit));
 ro.observe(wrap);
 ro.observe($('.logo')); // đo lại khi logo tải xong
 document.fonts?.ready.then(fit); // đo lại khi font chữ tải xong
-addEventListener('scroll', () => (up.hidden = scrollY < 500), { passive: true });
+addEventListener('scroll', () => (up.hidden = scrollY < 500, bar.style.position = scrollY < 500 ? 'static' : 'fixed'), { passive: true });
 up.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 $('#auth').onclick = async (e) => {
   if (!logged) return;

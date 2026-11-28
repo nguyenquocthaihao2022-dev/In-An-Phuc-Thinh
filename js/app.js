@@ -17,6 +17,7 @@ const AVATAR = logged
   : '';
 
 document.body.insertAdjacentHTML('afterbegin', `
+<div class="header">
 <div class="top"><div class="wrap">
   <a href="${S.map}" target="_blank" rel="noopener">📍 ${S.addr}</a>
   <span><a href="tel:${S.phone}">📞 ${S.phoneText}</a> &nbsp;·&nbsp; <a href="mailto:${S.email}">✉️ ${S.email}</a></span>
@@ -31,7 +32,8 @@ document.body.insertAdjacentHTML('afterbegin', `
     ${user?.app_metadata?.app_role === 'admin' ? '<a href="admin.html" class="btn alt">Quản trị</a>' : ''}
   </div>
   <button class="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
-</div></nav>`);
+</div></nav>
+</div>`);
 
 document.body.insertAdjacentHTML('beforeend', `
 <footer><div class="wrap fgrid">
@@ -72,7 +74,7 @@ document.addEventListener('click', (e) => { if (!more.contains(e.target)) closeM
 addEventListener('keydown', (e) => e.key === 'Escape' && closeMore());
 
 // Thu gọn dần: đưa từng mục cuối vào "Thêm"; nếu thu hết mà vẫn không đủ chỗ thì chuyển sang burger
-const bar = $('.bar'), wrap = $('.bar .wrap');
+const bar = $('.bar'), wrap = $('.bar .wrap'), header = $('.header');
 const over = () => menu.getBoundingClientRect().right - wrap.getBoundingClientRect().right > 1;
 const fit = () => {
   bar.classList.remove('compact');
@@ -93,12 +95,11 @@ document.fonts?.ready.then(fit); // đo lại khi font chữ tải xong
 function handleScroll() {
   if (scrollY < 500) {
     up.hidden = true;
-    bar.style.position = 'static';
-    $('.top').style.position = 'static';
+    header.style.position = 'static';
+    header.style.top = 0
   } else {
     up.hidden = false;
-    bar.style.position = 'sticky';
-    $('.top').style.position = 'sticky';
+    header.style.position = 'sticky';
   }
 }
 addEventListener('scroll', handleScroll, { passive: true });

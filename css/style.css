@@ -139,11 +139,15 @@ blue {
 }
 
 /* Header */
+.header {
+    top: 0;
+    width: 99%;
+    z-index: 50;
+}
 .top {
     background: var(--ink);
     color: #f3dfc9;
     font-size: .85rem;
-    width:100%;
 }
 
 .top .wrap {
@@ -161,7 +165,6 @@ blue {
 .bar {
     overflow-x: clip;
     background-color:#fefefe;
-    width: 100%;
 }
 
 .bar .wrap {

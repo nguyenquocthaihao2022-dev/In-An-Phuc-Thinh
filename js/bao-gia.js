@@ -30,7 +30,7 @@ f.onsubmit = async (e) => {
   btn.disabled = true; say('Đang gửi…');
   const { error } = await Supabase.from('lien_he').insert({
     name: d.ten, phone: d.sdt, email: d.email || null, address: d.dia_chi || null,
-    product_type: d.sp, quantity: d.sl || null, information: d.nd || null,
+    product_type: d.sp, quantity: d.sl || null, information: d.nd || null, trang_thai: "cho_xac_nhan"
   });
   btn.disabled = false;
   if (error) { console.error(error); return say(`Chưa gửi được. Vui lòng gọi ${S.phoneText} để được hỗ trợ ngay.`, 'err'); }

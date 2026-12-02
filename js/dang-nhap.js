@@ -3,7 +3,7 @@ import { Supabase as sb } from "./supabase.js";
 const $ = (s) => document.querySelector(s),
   tabs = document.querySelectorAll("[data-mode]");
 let mode = "in";
-const up_fields = ["ho_ten", "phone", "dia_chi"];
+const up_fields = ["user_name", "phonenumber", "address"];
 const say = (t, cls = "") => {
   $("#msg").textContent = t;
   $("#msg").className = cls;
@@ -28,8 +28,8 @@ tabs.forEach(
     mode = b.dataset.mode;
     tabs.forEach((x) => x.classList.toggle("on", x === b));
     $("#go").textContent = mode === "in" ? "Đăng nhập" : "Tạo tài khoản";
-    mode === "up" ? up_fields.forEach((f) => $(`#${f}`).hidden = false)
-      : up_fields.forEach((f) => $(`#${f}`).hidden = true);
+    mode === "up" ? up_fields.forEach((f) => {$(`#${f}`).hidden = false, $(`#${f} input`).required = true})
+      : up_fields.forEach((f) => {$(`#${f}`).hidden = true, $(`#${f} input`).required = false});
     say("");
   }),
 );
@@ -49,10 +49,10 @@ $("#auth-form").onsubmit = async (e) => {
       : sb.auth.signUp({ email, password }));
     if (mode === "up") {
       const formData = new FormData(e.target);
-      const { ho_ten, phone, dia_chi } = Object.fromEntries(formData);
+      const { name, phone, address } = Object.fromEntries(formData);
       const picture = ""; // Set a default value or get from formData if available
       await sb.from('profiles').upsert({
-        id: data.user?.id, ho_ten, phone, dia_chi, picture, updated_at: new Date().toISOString(),
+        id: data.user?.id, ho_ten: name, phone, dia_chi: address, picture, updated_at: new Date().toISOString(),
       });
       if (data.user?.identities?.length === 0)
         return say(

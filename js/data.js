@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Phúc Thịnh Labels',
   company: 'CÔNG TY TNHH IN ẤN TEM NHÃN PHÚC THỊNH',
-  addr: '22 QL1A, Tân Thới Nhất, Quận 12, TP. Hồ Chí Minh',
+  addr: '61, ĐƯỜNG THỚI AN 16, PHƯỜNG THỚI AN, THÀNH PHỐ HỒ CHÍ MINH',
   phone: '0917331363', phoneText: '0917 331 363',
   email: 'ngx.thinh2011@gmail.com',
   hours: '08h – 17h30',

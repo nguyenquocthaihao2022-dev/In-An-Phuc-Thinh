@@ -52,7 +52,7 @@ $("#auth-form").onsubmit = async (e) => {
       const { name, phone, address } = Object.fromEntries(formData);
       const picture = ""; // Set a default value or get from formData if available
       await sb.from('profiles').upsert({
-        id: data.user?.id, ho_ten: name, phone, dia_chi: address, picture, updated_at: new Date().toISOString(),
+        id: data.user?.id, name: name, phone: phone, address: address, picture, updated_at: new Date().toISOString(),
       });
       if (data.user?.identities?.length === 0)
         return say(

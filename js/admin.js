@@ -50,34 +50,24 @@ const TABLES = {
   },
 };
 let tab = "lien_he",
-  editing = null, activeChannel = null;
-
-async function subscribeToTab(tabName) {
-  // 1. Xóa channel cũ nếu đang tồn tại
-  if (activeChannel) {
-    await sb.removeChannel(activeChannel);
-    activeChannel = null;
-  }
-
-  // 2. Tạo channel mới cho tab hiện tại
-  activeChannel = sb
-    .channel(`render-when-${tabName}-updated`)
+  editing = null;
+const channels = [];
+for (const key in TABLES) {
+  channels.push(sb
+    .channel(`render-when-updated`)
     .on(
       'postgres_changes',
       {
         event: '*',
         schema: 'public',
-        table: tabName,
+        table: key,
       },
       (payload) => {
-        render();
+        if (payload.table === tab) render();
       }
     )
-    .subscribe();
+    .subscribe())
 }
-
-// Gọi khi khởi tạo hoặc khi người dùng đổi tab
-subscribeToTab(tab);
 
 const form = () => {
   $("#f").innerHTML =
@@ -140,6 +130,7 @@ $("#tabs").onclick = (e) => {
     tab = e.target.dataset.t;
     editing = null;
     form();
+    render();
   }
 };
 

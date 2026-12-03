@@ -15,7 +15,43 @@ const AUTH = logged
 const AVATAR = logged
   ? `<a href="tai-khoan.html" class="avatar${/^(sua-)?tai-khoan\.html$/.test(page) ? ' on' : ''}" aria-label="Tài khoản"><img id="av" alt="" referrerpolicy="no-referrer"><span>Tài khoản</span></a>`
   : '';
+const kien_thuc_channel = sb
+  .channel(`render-kien_thuc-updated`)
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'kien_thuc',
+    },
+    async () => {
+      const newsList = document.querySelectorAll('[data-list="news"]');
+      newsList.forEach(async (el) => {
+        el.innerHTML = (await items(el.dataset.list)).map(card).join('');
+      });
+    }
+  )
+  .subscribe();
 
+const san_pham_channel = sb
+  .channel(`render-san_pham-updated`)
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'san_pham',
+    },
+    () => {
+      const cur_site = document.querySelectorAll('[data-list]');
+      if (cur_site.length > 0)
+        Array.from(cur_site).forEach(async (el) => {
+          if (el.dataset.list === 'products')
+            el.innerHTML = (await items(el.dataset.list)).map(card).join('');
+        });
+    }
+  )
+  .subscribe()
 document.body.insertAdjacentHTML('afterbegin', `
 <div class="header">
 <div class="top"><div class="wrap">

@@ -51,3 +51,19 @@ async function load() {
 const { data: { user } } = await sb.auth.getUser();
 if (!user) location.replace('dang-nhap.html');
 else { $('#more').onclick = load; load(); }
+sb
+  .channel('don-hang-cua-toi-updated')
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'lien_he',
+    },
+    (payload) => {
+      if (payload.new && payload.new.id === user.id) {
+        load();
+      }
+    }
+  )
+  .subscribe();

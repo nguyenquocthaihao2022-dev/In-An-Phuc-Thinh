@@ -3,7 +3,7 @@ import { Supabase as sb } from "./supabase.js";
 const $ = (s) => document.querySelector(s),
   tabs = document.querySelectorAll("[data-mode]");
 let mode = "in";
-const up_fields = ["user_name", "phonenumber", "address"];
+const up_fields = ["name", "phone", "address"];
 const say = (t, cls = "") => {
   $("#msg").textContent = t;
   $("#msg").className = cls;
@@ -28,8 +28,8 @@ tabs.forEach(
     mode = b.dataset.mode;
     tabs.forEach((x) => x.classList.toggle("on", x === b));
     $("#go").textContent = mode === "in" ? "Đăng nhập" : "Tạo tài khoản";
-    mode === "up" ? up_fields.forEach((f) => {$(`#${f}`).hidden = false, $(`#${f} input`).required = true})
-      : up_fields.forEach((f) => {$(`#${f}`).hidden = true, $(`#${f} input`).required = false});
+    mode === "up" ? up_fields.forEach((f) => { $(`#${f}`).hidden = false, $(`#${f} input`).required = true })
+      : up_fields.forEach((f) => { $(`#${f}`).hidden = true, $(`#${f} input`).required = false });
     say("");
   }),
 );
@@ -41,30 +41,24 @@ $("#auth-form").onsubmit = async (e) => {
   if (submitBtn) submitBtn.disabled = true;
 
   try {
-    const { email, password } = Object.fromEntries(new FormData(e.target));
+    const {name, email, phone, address, password } = Object.fromEntries(new FormData(e.target));
 
     // Nếu email chưa tồn tại hoặc đang ở chế độ đăng nhập -> Chạy tiếp luồng cũ
     const { data, error } = await (mode === "in"
       ? sb.auth.signInWithPassword({ email, password })
-      : sb.auth.signUp({ email, password }));
-    if (mode === "up") {
-      const formData = new FormData(e.target);
-      const { name, phone, address } = Object.fromEntries(formData);
-      const picture = ""; // Set a default value or get from formData if available
-      await sb.from('profiles').upsert({
-        id: data.user?.id, name: name, phone: phone, address: address, picture, updated_at: new Date().toISOString(),
-      });
-      if (data.user?.identities?.length === 0)
-        return say(
-          "Email này đã được đăng ký. Hãy chuyển sang tab Đăng nhập.",
-          "err",
-        );
+      : sb.auth.signUp({ email, password, options: { data: { name, phone, address } } }));
+    if (mode === "up" && data.user?.identities?.length === 0) {
+      return say(
+        "Email này đã được đăng ký. Hãy chuyển sang tab Đăng nhập.",
+        "err",
+      );
     }
     if (error) return say(vi(error.message), "err");
   } catch (err) {
     console.error(err);
     say("Đã xảy ra lỗi hệ thống.", "err");
   } finally {
+    say("Email xác nhận đã được gửi vào hộp thư của bạn.", 'ok')
     if (submitBtn) submitBtn.disabled = false;
   }
 };

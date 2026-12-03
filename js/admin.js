@@ -54,7 +54,7 @@ let tab = "lien_he",
 const channels = [];
 for (const key in TABLES) {
   channels.push(sb
-    .channel(`render-when-updated`)
+    .channel(`render-when-updated-${key}`)
     .on(
       'postgres_changes',
       {

@@ -31,6 +31,25 @@ const row = (o) => `
 
 const find = (id) => document.querySelector(`.order[data-id="${CSS.escape(String(id))}"]`);
 
+async function load() {
+  const more = $('#more');
+  more.disabled = true;
+  const from = page * SIZE;
+  // Lấy dư 1 dòng để biết còn trang sau không
+  const { data, error } = await sb.from('don_hang_cua_toi').select('*')
+    .order('created_at', { ascending: false }).range(from, from + SIZE);
+  more.disabled = false;
+  if (error) { $('#list').innerHTML = `<p class="msg err">${esc(error.message)}</p>`; return; }
+  if (page === 0) $('#list').innerHTML = '';
+  if (page === 0 && !data.length) {
+    $('#list').innerHTML = '<div class="empty"><p>Bạn chưa có đơn hàng nào.</p><a class="btn" href="bao-gia.html">Nhận báo giá ngay</a></div>';
+    return;
+  }
+  $('#list').insertAdjacentHTML('beforeend', data.slice(0, SIZE).map(row).join(''));
+  more.hidden = data.length <= SIZE;
+  page++;
+}
+
 async function refreshOne(id) {
   const { data } = await sb.from('don_hang_cua_toi').select('*').eq('id', id).maybeSingle();
   const old = find(id);

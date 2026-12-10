@@ -144,6 +144,7 @@ blue {
     width: 99%;
     z-index: 50;
 }
+
 .top {
     background: var(--ink);
     color: #f3dfc9;
@@ -164,7 +165,7 @@ blue {
 
 .bar {
     overflow-x: clip;
-    background-color:#fefefe;
+    background-color: #fefefe;
 }
 
 .bar .wrap {
@@ -1178,4 +1179,18 @@ input[type=checkbox] {
     .order dt {
         margin-top: 8px
     }
+}
+
+@keyframes flash {
+    from {
+        background: #fff3d6
+    }
+
+    to {
+        background: #fff
+    }
+}
+
+.order.flash {
+    animation: flash 1.6s ease-out
 }
